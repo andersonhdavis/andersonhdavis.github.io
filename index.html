@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anderson Davis | Mechanical Engineering Portfolio</title>
 <meta name="description" content="Engineering portfolio of Anderson Davis, mechanical engineering senior at the University of Notre Dame: design, prototyping, and test.">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -45,17 +45,18 @@
 
   <!-- Project 1 -->
   <article class="project">
-    <p class="tag">Senior design &middot; Team of 5 &middot; August 2026 to present</p>
+    <p class="tag">Senior design &middot; Team of 5 &middot; August to December 2026</p>
     <h3>Automated Multi-Powder Vial-Filling System</h3>
-    <p class="summary">A machine that weighs out powders for lab experiments. Weighing solids by hand slows down iterative lab work; this fills 24 vials with 3 powders from a recipe so a lab can run more experiments.</p>
+    <p class="summary">A machine that weighs out powders for lab experiments. Weighing solids by hand slows down iterative lab work; this fills 24 vials with 3 powders from a recipe so a lab can run more experiments. Commercial dispensers cost $60,000 to $200,000; we built ours for $975.</p>
     <p class="role"><strong>My role:</strong> design lead, owning the mechanical design and CAD, and backup electronics lead for controls and the user interface.</p>
     <div class="cols">
       <div class="text">
         <ul class="points">
           <li><strong>CAD.</strong> Designed the full machine in SolidWorks: 148 components and 45 unique parts, including the feeders, chutes, vial carousel, and frame.</li>
           <li><strong>Manufacturing.</strong> Parts are a mix of machined aluminum, resin prints, and purchased stock. When the housings came back with different bores, I re-sized the augers to match.</li>
-          <li><strong>Precision.</strong> The fine feeder is designed to meter 5 mg doses within &plusmn;1 mg and the coarse feeder 10 g within &plusmn;5%. The machine is built and met both targets in preliminary runs; formal verification is tracked in the table below.</li>
-          <li><strong>Modeling.</strong> Wrote a Python model of feeder output to compare screw geometries, then checked it against the CEMA screw-conveyor formula and my CAD before parts were made.</li>
+          <li><strong>Accuracy.</strong> In final testing, 71 of 100 doses met the spec (&plusmn;1 mg below 20 mg, &plusmn;5% above): 26 of 28 polyethylene doses at 2 to 4&nbsp;g, but 45 of 72 milligram doses of flour and salt. Every miss on the fine powders was an overshoot from a lump landing after the screw stopped, which is the next thing to fix.</li>
+          <li><strong>Speed.</strong> Cycle time missed the 60 s target, with a median of 142&nbsp;s per three-powder vial. Most of each dose is spent waiting for the balance to settle, and we kept those waits to protect accuracy.</li>
+          <li><strong>Modeling.</strong> Wrote a Python model of feeder output to compare screw geometries, then checked it against the CEMA screw-conveyor formula and my CAD before parts were made. After the build we tested the models against measurements: the full 24-vial run took 65&nbsp;min against 62&nbsp;min predicted, while the fine screw moved 10 to 19 times more powder per turn than modeled.</li>
         </ul>
         <p class="note"><strong>Working with AI.</strong> Used Claude to write the model code and compare design options, then verified its output against an independent formula and my own CAD, catching dimension errors before parts were made. The decisions stayed mine.</p>
       </div>
@@ -80,8 +81,8 @@
         <figcaption>Feeder motors and the balance that weighs each dose.</figcaption>
       </figure>
       <figure>
-        <a class="zoom" href="assets/dispenser-front.jpg" aria-label="View full-size image"><img src="assets/dispenser-front.jpg" alt="Front view of the machine with three chutes converging on one vial position of the carousel." width="960" height="1200" loading="lazy"></a>
-        <figcaption>Three chutes meet at one vial station.</figcaption>
+        <a class="zoom" href="assets/dispenser-nest.jpg" aria-label="View full-size image"><img src="assets/dispenser-nest.jpg" alt="Close-up of a vial lowered from the carousel into a white nest on the analytical balance, beneath the stainless dispensing tubes." width="960" height="1200" loading="lazy"></a>
+        <figcaption>A vial lowered into the nest on the balance, under the dispensing tubes.</figcaption>
       </figure>
     </div>
     <div class="req">
@@ -89,18 +90,25 @@
       <div class="req-scroll">
         <table>
           <thead>
-            <tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">How it's verified</th><th scope="col">Status</th></tr>
+            <tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">How it was tested</th><th scope="col">Result</th><th scope="col">Status</th></tr>
           </thead>
           <tbody>
-            <tr><td data-label="Requirement">Fine dose accuracy</td><td data-label="Target">5 mg &plusmn; 1 mg</td><td data-label="How it's verified">n = 22 fine doses (zero failures in 22 shows 90% reliability at 90% confidence), each weighed on a 0.1 mg reference balance. Pass: every dose within 5 &plusmn; 1 mg</td><td data-label="Status"><span class="status prelim">Preliminary pass &middot; formal n = 22 pending</span></td></tr>
-            <tr><td data-label="Requirement">Coarse dose accuracy</td><td data-label="Target">10 g &plusmn; 5%</td><td data-label="How it's verified">n = 22 coarse doses (same 90% / 90% basis), each weighed on a 0.1 mg reference balance. Pass: every dose within 10 g &plusmn; 5%</td><td data-label="Status"><span class="status prelim">Preliminary pass &middot; formal n = 22 pending</span></td></tr>
-            <tr><td data-label="Requirement">Cycle time</td><td data-label="Target">&le; 60 s per container</td><td data-label="How it's verified">n = 24 consecutive doses, timed from carousel move to log entry. Pass: every cycle &le; 60 s</td><td data-label="Status"><span class="status">Pending</span></td></tr>
-            <tr><td data-label="Requirement">Unattended operation</td><td data-label="Target">Full 24-vial, 3-powder recipe; &ge; 45 min</td><td data-label="How it's verified">n = 1 full recipe run. Pass: all 24 vials completed with no intervention</td><td data-label="Status"><span class="status">Pending</span></td></tr>
-            <tr><td data-label="Requirement">Data logging</td><td data-label="Target">100% of doses exported to CSV</td><td data-label="How it's verified">All doses from the full run. Pass: CSV values match physical weighings for 100% of doses</td><td data-label="Status"><span class="status">Pending</span></td></tr>
+            <tr><td data-label="Requirement">Dose accuracy</td><td data-label="Target">&plusmn;1 mg below 20 mg, &plusmn;5% above</td><td data-label="How it was tested">100 doses of flour, salt, and polyethylene, 3&nbsp;mg to 4&nbsp;g</td><td data-label="Result">71 / 100 in spec (PE 26/28, salt 25/38, flour 20/34)</td><td data-label="Status"><span class="status">Partly met</span></td></tr>
+            <tr><td data-label="Requirement">Cycle time</td><td data-label="Target">&le; 60 s per vial</td><td data-label="How it was tested">Full 24-vial run, 3 powders per vial</td><td data-label="Result">Median 142 s per vial; 65 min run (model: 62 min)</td><td data-label="Status"><span class="status fail">Not met</span></td></tr>
+            <tr><td data-label="Requirement">Contamination</td><td data-label="Target">No visible cross-contamination</td><td data-label="How it was tested">Every run</td><td data-label="Result">No cross-contamination; a separate tube for each powder</td><td data-label="Status"><span class="status pass">Met</span></td></tr>
+            <tr><td data-label="Requirement">Vial handling</td><td data-label="Target">24 vials held and indexed</td><td data-label="How it was tested">Every vial in the 24-vial run</td><td data-label="Result">24 / 24 seated; 5.0 s index</td><td data-label="Status"><span class="status pass">Met</span></td></tr>
+            <tr><td data-label="Requirement">Unattended operation</td><td data-label="Target">Full 24-vial, 3-powder recipe</td><td data-label="How it was tested">Final 24-vial run</td><td data-label="Result">24 / 24 vials completed in 65&nbsp;min</td><td data-label="Status"><span class="status pass">Met</span></td></tr>
+            <tr><td data-label="Requirement">Data logging</td><td data-label="Target">100% of doses saved to CSV</td><td data-label="How it was tested">Arduino serial logs checked against the run CSVs, 10 runs</td><td data-label="Result">163 / 163 doses logged</td><td data-label="Status"><span class="status pass">Met</span></td></tr>
+            <tr><td data-label="Requirement">Emergency stop</td><td data-label="Target">Motors off in &lt; 1 s</td><td data-label="How it was tested">47 app STOP commands timed from the logs</td><td data-label="Result">Slowest 74 ms, average 42 ms</td><td data-label="Status"><span class="status pass">Met</span></td></tr>
+            <tr><td data-label="Requirement">Budget</td><td data-label="Target">&le; $1,000</td><td data-label="How it was tested">Parts and materials</td><td data-label="Result">$974.91</td><td data-label="Status"><span class="status pass">Met</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="req-note">Both dose targets were met in preliminary runs on the built machine; the formal 22-trial verification is next. Requirements come from the client's engineering specification, and status updates as test results come in.</p>
+      <p class="req-note">Results from the final runs in December 2026, against the client's engineering specification. Not tested: doses at the 1 mg and 10 g extremes and powder flowability. The balance was not checked against standard weights, and the hardware power switch was not timed.</p>
+      <figure class="req-fig">
+        <a class="zoom" href="assets/dispenser-dose-error.png" aria-label="View full-size image"><img src="assets/dispenser-dose-error.png" alt="Three scatter plots of dose error against target dose. Flour: 59% in tolerance (model 83%). Salt: 66% (model 90%). Polyethylene: 93% (model 100%). Most misses on flour and salt sit above the tolerance band." width="2046" height="597" loading="lazy"></a>
+        <figcaption>Error on every final-settings dose. The shaded band is the tolerance; the black line is the model's prediction. Misses on flour and salt are overshoots.</figcaption>
+      </figure>
     </div>
   </article>
 

@@ -132,9 +132,10 @@ figcaption { color: var(--muted); font-size: 0.85rem; font-style: italic; margin
 .req td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .req tbody tr:last-child td { border-bottom: 0; }
 .req td:first-child { color: var(--navy); font-weight: 600; }
-.req td:nth-child(2) { white-space: nowrap; }
 .status { display: inline-block; font-size: 0.78rem; font-weight: 600; color: #92400e; background: #fef3c7; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
 .status.pass { color: #166534; background: #dcfce7; }
+.status.fail { color: #991b1b; background: #fee2e2; }
+.req-fig { margin: 20px 0 0; }
 .status.prelim { color: #075985; background: #e0f2fe; white-space: normal; line-height: 1.35; padding: 3px 10px; }
 .req-note { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 640px) {
@@ -145,7 +146,7 @@ figcaption { color: var(--muted); font-size: 0.85rem; font-style: italic; margin
   .req td { display: block; padding: 2px 0; border: 0; }
   .req td:first-child { font-size: 1rem; margin-bottom: 4px; }
   .req td:nth-child(2) { white-space: normal; }
-  .req td:nth-child(2)::before, .req td:nth-child(3)::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; }
+  .req td:nth-child(2)::before, .req td:nth-child(3)::before, .req td:nth-child(4)::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 600; }
   .req td:last-child { margin-top: 6px; }
 }
 
